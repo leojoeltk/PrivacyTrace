@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRIVACYTRACE</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="PrivacyTrace" class="logo" />
+      <div>
+        <div class="brand-name">PRIVACYTRACE</div>
+        <div class="brand-sub">Personal Privacy Monitor</div>
+      </div>
+    </div>
+    <label class="switch" title="Global monitoring toggle">
+      <input type="checkbox" id="toggle-monitoring" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <!-- Live Dashboard Sync Bar -->
+  <section class="sync-banner" id="sync-banner">
+    <div class="sync-banner-top">
+      <span class="sync-dot" id="sync-dot"></span>
+      <span class="sync-title" id="sync-title">Dashboard: Checking…</span>
+      <div class="btn-group">
+        <button id="btn-sync-now" class="btn-small" title="Upload queued & local history now">Sync Now</button>
+        <button id="btn-open-dashboard" class="btn-small btn-accent">Dashboard</button>
+      </div>
+    </div>
+    <div class="sync-meta" id="sync-meta">Open dashboard to link in one click</div>
+  </section>
+
+  <section class="site-card">
+    <div class="site-row">
+      <div>
+        <div class="label">Current Website</div>
+        <div class="site-domain" id="active-domain">—</div>
+      </div>
+      <span class="risk-badge risk-low" id="risk-badge">LOW · 0</span>
+    </div>
+    <div class="site-actions">
+      <span class="status-pill" id="monitor-status">Checking…</span>
+      <div class="btn-group">
+        <button id="btn-pause-domain" class="btn-ghost" disabled>Pause Site</button>
+        <button id="btn-rescan" class="btn-ghost" disabled>Rescan</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-value" id="stat-3p-requests">0</div>
+      <div class="stat-label">3P Requests</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="stat-3p-domains">0</div>
+      <div class="stat-label">3P Domains</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="stat-trackers">0</div>
+      <div class="stat-label">Known Trackers</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="stat-cookies">0</div>
+      <div class="stat-label">Cookies (Meta)</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <span>Cookie Metadata Summary</span>
+      <span class="meta-hint">Values never read</span>
+    </div>
+    <div class="cookie-chips" id="cookie-chips"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <span>Recent Detections</span>
+      <span class="meta-hint" id="detection-count">0 events</span>
+    </div>
+    <ul class="detections-list" id="detections-list">
+      <li class="empty-state">No detections observed on this website yet.</li>
+    </ul>
+  </section>
+
+  <section class="panel settings-panel">
+    <div class="panel-header">
+      <span>Privacy &amp; Alert Settings</span>
+    </div>
+    <div class="setting-row">
+      <label for="toggle-notifications">Chrome Notifications</label>
+      <input type="checkbox" id="toggle-notifications" />
+    </div>
+    <div class="setting-row">
+      <label for="select-threshold">Alert Threshold</label>
+      <select id="select-threshold">
+        <option value="low">Low &amp; above</option>
+        <option value="medium">Medium &amp; above</option>
+        <option value="high">High only</option>
+      </select>
+    </div>
+    <div class="intel-row">
+      <span id="tracker-intel-info" class="meta-hint">Tracker list: —</span>
+      <button id="btn-refresh-list" class="btn-small">Update List</button>
+    </div>
+
+    <details class="manual-link-details">
+      <summary>Manual Device Token Link (Optional)</summary>
+      <div class="sync-inputs">
+        <input type="url" id="input-backend-url" placeholder="http://127.0.0.1:8000" />
+        <input type="password" id="input-device-token" placeholder="ptd_..." />
+        <button id="btn-save-sync" class="btn-small btn-accent">Link</button>
+      </div>
+      <div class="unpair-row">
+        <button id="btn-unpair" class="btn-danger-link hidden">Unlink Device</button>
+      </div>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <span id="footer-status" class="meta-hint">0 sites monitored locally</span>
+    <button id="btn-clear-data" class="btn-danger-link">Clear Data</button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: privacytrace-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-privacytrace}
+      POSTGRES_USER: ${POSTGRES_USER:-privacytrace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-privacytrace} -d ${POSTGRES_DB:-privacytrace}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - privacytrace-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: privacytrace-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - privacytrace-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: privacytrace-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-privacytrace}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-privacytrace}
+      REDIS_URL: redis://redis:6379/0
+      TRACKER_SEED_PATH: /app/seed/trackers.json
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./extension/data/trackers.json:/app/seed/trackers.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - privacytrace-net
+
+volumes:
+  pg_data:
+  redis_data:
+
+networks:
+  privacytrace-net:
+    driver: bridge
