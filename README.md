@@ -31,16 +31,6 @@ PrivacyTrace/
 - [Database Design & ER Diagram](docs/database_design.md)
 - [Windows 11 Development Setup](docs/development_setup.md)
 
-## Development Status
-- [x] **Phase 1:** Complete System Architecture & Project Foundation
-- [ ] **Phase 2:** PostgreSQL Schema, Migrations & FastAPI Auth Core
-- [ ] **Phase 3:** Chrome Manifest V3 Extension & Privacy-Minimized Telemetry
-- [ ] **Phase 4:** Detection & Personal Data Transmission Analysis Engine
-- [ ] **Phase 5:** Hybrid Risk Engine (Rules + Scikit-learn)
-- [ ] **Phase 6:** Real-Time Alert System (WebSockets + Chrome Notifications)
-- [ ] **Phase 7:** React Privacy Dashboard & Privacy Action Centre (PDF / DSAR)
-- [ ] **Phase 8:** Security Hardening, E2E Testing & Production Deployment
-
 ## Quick Start (Phase 1 Infrastructure)
 ```powershell
 Copy-Item .env.example .env
